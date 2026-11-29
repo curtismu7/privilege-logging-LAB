@@ -298,6 +298,7 @@ describe("Mock mode", () => {
     const user = userEvent.setup();
     render(<App />);
     await screen.findByTestId("run-page");
+    await user.click(await screen.findByTestId("mode-modal-ok")); // an open modal takes the Escape first
     await user.click(screen.getByTestId("presenter"));
     expect(screen.getByTestId("mode").textContent).toBe("Mock");
     expect(await screen.findByTestId("presenter-say")).toBeInTheDocument();
@@ -342,7 +343,7 @@ describe("Real mode (against a fake gateway)", () => {
       await waitFor(() => expect(screen.getByTestId("mode-select")).toHaveValue("real"));
       const realModal = await screen.findByTestId("mode-modal");
       expect(realModal).toHaveAttribute("data-mode", "real");
-      expect(realModal.textContent).toMatch(/Owner-run: requests go only to the gateway you configured/);
+      expect(realModal.textContent).toMatch(/Owner-run: requests go to the gateway you configured, and log lines are read from the sources you configured/);
       expect(screen.queryByTestId("banner")).toBeNull();
       expect(screen.getByTestId("note-llm-allowed").textContent).toMatch(/Not runnable in Real/);
       expect(screen.getByTestId("ident-mcp-allowed-user").textContent).toMatch(/agent key/);

@@ -241,7 +241,7 @@ async function realProof(browser) {
     const rctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
     const rp = await rctx.newPage();
     await rp.goto(app.url); await rp.waitForSelector('[data-testid=mode-modal]');
-    check('real: a fresh load opens the modal on REAL with the owner-run line', (await rp.getAttribute('[data-testid=mode-modal]', 'data-mode')) === 'real' && /Owner-run: requests go only to the gateway you configured/.test(await rp.textContent('[data-testid=mode-modal]')));
+    check('real: a fresh load opens the modal on REAL with the owner-run line', (await rp.getAttribute('[data-testid=mode-modal]', 'data-mode')) === 'real' && /Owner-run: requests go to the gateway you configured, and log lines are read from the sources you configured/.test(await rp.textContent('[data-testid=mode-modal]')));
     await shot(rp, 'real-modal');
     await rp.click('[data-testid=mode-modal-ok]');
     await rp.reload(); await rp.waitForSelector('[data-testid=run-page]'); await rp.waitForTimeout(300);
