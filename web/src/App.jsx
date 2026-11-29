@@ -37,7 +37,7 @@ const TITLES = { run: "Run a use case", trace: "Trace: what was sent and what wa
 const FALLBACK_CAPTURED_ON = "2026-11-07";
 export const modeLines = (capturedOn) => ({
   mock: `Replay of transactions measured on ${capturedOn || FALLBACK_CAPTURED_ON}; nothing is sent. The log lines are recorded samples with placeholders for ids; no gateway, search endpoint or tenant is contacted.`,
-  real: "Owner-run: requests go to the gateway you configured, and log lines are read from the sources you configured (a search endpoint, a Kubernetes pod log through kubectl proxy, the Privilege console's log API) or from lines you paste; no other host is contacted. Scores come from the lines actually returned; anything not seen is shown as missing, anything not checked is UNVERIFIED.",
+  real: "Owner-run: requests go to the gateway you configured, and log lines are read from the sources you configured (a search endpoint, a pod log through kubectl proxy, the Privilege console's log API) or pasted; no other host is contacted. Scores come only from the lines returned; anything not seen is missing, anything not checked is UNVERIFIED.",
 });
 // /api/info failed: the page does not know the mode, so it must not claim Mock ("nothing is sent") or Real. Runs are disabled.
 export const BANNER_MODE_UNKNOWN = "MODE UNKNOWN. The lab's mode could not be read (/api/info failed), so this page cannot say whether a Run is simulated or sent. Runs are disabled until it loads: press Retry.";
